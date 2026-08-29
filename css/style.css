@@ -1,0 +1,362 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Cambria,
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    line-height: 1.7;
+
+    color: #e6edf3;
+    background: #0d1117;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 50px 24px 90px;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h1 {
+    margin: 0 0 18px;
+
+    font-size: 2.5rem;
+    font-weight: 700;
+
+    color: #38bdf8;
+
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    margin: 0 0 16px;
+
+    font-size: 1.7rem;
+    font-weight: 700;
+
+    color: #38bdf8;
+
+    padding-bottom: 8px;
+
+}
+
+h3 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+
+    font-size: 1.20rem;
+
+    color: #38bdf8;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+strong {
+    color: #06b6d4;
+    font-weight: 700;
+}
+
+section {
+    margin-top: 48px;
+}
+
+a {
+    color: #0891b2;
+
+    text-decoration: none;
+
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #38bdf8;
+
+    text-decoration: underline;
+}
+
+.description {
+    margin: 22px 0 34px;
+
+    padding: 14px 16px;
+
+    background: #11161d;
+
+    border: 1px solid #21262d;
+    border-radius: 6px;
+
+    line-height: 1.6;
+
+    color: #e6edf3;
+}
+
+.description strong {
+    color: #06b6d4;
+}
+
+
+/* --------------------
+   TL;DR
+-------------------- */
+
+.tldr {
+    margin: 22px 0;
+
+    padding: 14px 18px;
+
+    background: #111b27;
+
+    border-left: 4px solid #b45309;
+    border-top: 1px solid #1f2d3a;
+    border-right: 1px solid #1f2d3a;
+    border-bottom: 1px solid #1f2d3a;
+
+    border-radius: 6px;
+}
+
+.tldr strong {
+    color: #38bdf8;
+}
+
+
+/* --------------------
+   Insight / note
+-------------------- */
+
+.insight {
+    margin: 20px 0;
+
+    padding: 14px 18px;
+
+    background: #1b1811;
+
+    border-left: 4px solid #f0b84b;
+    border-top: 1px solid #332b1c;
+    border-right: 1px solid #332b1c;
+    border-bottom: 1px solid #332b1c;
+
+    border-radius: 6px;
+
+    color: #e6edf3;
+}
+
+.insight strong {
+    color: #ffd479;
+}
+
+
+/* --------------------
+   Code
+-------------------- */
+
+code,
+pre {
+    font-family:
+        "Cascadia Code",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+}
+
+pre {
+    position: relative;
+
+    margin: 24px 0;
+
+    padding: 15px;
+    padding-right: 52px;
+
+    overflow-x: auto;
+
+    background: #161b22;
+
+    border: 1px solid #30363d;
+    border-radius: 6px;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+pre code {
+    color: #e6edf3;
+    font-size: 0.85rem;
+
+    background: transparent;
+
+    border: none;
+    padding: 0;
+}
+
+
+/* --------------------
+   Inline code
+-------------------- */
+
+p code,
+li code {
+    padding: 2px 6px;
+
+    color: #79c0ff;
+
+    background: #161b22;
+
+    border: 1px solid #30363d;
+    border-radius: 4px;
+
+    font-size: 0.90em;
+}
+
+
+/* --------------------
+   Copy button
+-------------------- */
+
+.copy-button {
+    position: absolute;
+
+    top: 9px;
+    right: 9px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    padding: 4px 8px;
+
+    color: #79c0ff;
+
+    background: #0d1117;
+
+    border: 1px solid #30363d;
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+}
+
+pre:hover .copy-button,
+.copy-button:focus {
+    opacity: 1;
+}
+
+.copy-button:hover {
+    background: #1c2128;
+
+    border-color: #58a6ff;
+}
+
+
+/* --------------------
+   Blockquotes
+-------------------- */
+
+blockquote {
+    margin: 24px 0;
+
+    padding: 6px 0 6px 18px;
+
+    border-left: 4px solid #79c0ff;
+
+    color: #c9d1d9;
+
+    font-style: italic;
+}
+
+
+/* --------------------
+   Images
+-------------------- */
+
+img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin: 28px auto;
+
+    border: 1px solid #30363d;
+    border-radius: 6px;
+}
+
+
+/* --------------------
+   Figures / captions
+-------------------- */
+
+figure {
+    margin: 30px 0;
+}
+
+figure img {
+    margin-bottom: 10px;
+}
+
+figcaption {
+    color: #b1bac4;
+
+    text-align: center;
+
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+
+/* --------------------
+   Horizontal rule
+-------------------- */
+
+hr {
+    margin: 50px 0;
+
+    border: 0;
+    border-top: 1px solid #21262d;
+}
+
+
+/* --------------------
+   Lists
+-------------------- */
+
+ul,
+ol {
+    padding-left: 26px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+
+/* --------------------
+   Text selection
+-------------------- */
+
+::selection {
+    background: #1f6feb;
+    color: #ffffff;
+}
+

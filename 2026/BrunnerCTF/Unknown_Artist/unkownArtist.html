@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>BrunnerCTF - Unknown Artist</title>
+        <link rel="stylesheet" href="../../../css/style.css">
+    </head>
+
+    <body>
+        <main>
+            <h1>Unknown Artist</h1>
+
+            <p class="description">
+                <strong>Category:</strong> OSINT<br>
+                <strong>Difficulty:</strong> Easy<br>
+                <strong>CTF:</strong> BrunnerCTF 2026<br>
+                <strong>Author:</strong> Ha1fdan
+            </p>
+
+            <section>
+                <h2>Challenge description</h2>
+                <p>
+                    An unknown artist at Brunnerne has been creating some music. The artist has been using a secret platform to hide a flag. Can you find it?
+                </p>
+            </section>
+
+            <section>
+                <h2>Provided files</h2>
+                <ul>
+                    <li>
+                        <p>An MP3 file: 
+                            <a href="files/Brunnerne Inc.mp3">unknown_artist.mp3</a>  
+                        </p>    
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Solution</h2>
+                <div class="tldr">
+                    <p>
+                        TL;DR: Running strings Brunnerne\ inc.mp3 | head on the provided MP3 revealed a song URL. The lyrics led us to the artist's profile, where each song had a Base64-encoded description containing part of the flag. Decoding and combining the parts revealed the flag.
+                    </p>
+                </div>
+
+                <p>
+                    Since we were provided an MP3 file, our first thought was to check whether the flag might simply be hidden as a readable string inside the file. We therefore used the strings and grep commands to search and filter the output for the brunner flag format:
+                </p>
+
+                <pre><code>strings Brunnerne\ inc.mp3 | grep brunner</code></pre>
+
+                <p>
+                    This returned nothing which meant that the flag wasn't hidden in the file, so our next thought was to try seeing the first 10 lines of the file using the head command. 
+                </p>
+                <pre><code>strings Brunnerne\ inc.mp3 | head</code></pre>
+
+                <p>
+                    This revealed a url to a song site. Therefore we inserted this into our browser and we were able to see the song with all the lyrics written. Here we took notice of the fact that the song description looked a bit suspisious (nonreadable and took note of that this might be something encrypted) also the following lyrics:  
+                </p>
+
+                <p>
+                    Therefore we tried to look at the profile of the artist and we found 4 different songs. The first song having the following lyrics:
+                </p>
+
+                <p>
+                    Thinking back it lead us to look at the other song descriptions as it hinted to decoding something and we found that all the songs had different descriptions. Therefore we tried inserting these into cyberchef and we found that they all were encoded in base64 by using the magic wand in there:
+                </p>
+
+                <p>
+                    After decoding all the descriptions we found that they were all different parts of the flag. Therefore we combined them and got the following flag:
+                </p>
+            </section>
+
+            <section>
+                <h2>Flag</h2>
+                <p>
+                    <strong>Flag:</strong> brunner{b4s3_64_1s_4w3s0m3}
+                </p>
+            </section>
+        </main>
+        <script src="../../../js/script.js"></script>
+    </body>
+</html>
