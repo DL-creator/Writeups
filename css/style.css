@@ -303,10 +303,6 @@ img {
 }
 
 
-/* --------------------
-   Figures / captions
--------------------- */
-
 figure {
     margin: 30px 0;
 }
@@ -314,6 +310,18 @@ figure {
 figure img {
     margin-bottom: 10px;
 }
+
+.image-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.image-row img {
+    width: 50%;
+    margin: 0;
+}
+
 
 figcaption {
     color: #b1bac4;
@@ -325,21 +333,12 @@ figcaption {
 }
 
 
-/* --------------------
-   Horizontal rule
--------------------- */
-
 hr {
     margin: 50px 0;
 
     border: 0;
     border-top: 1px solid #21262d;
 }
-
-
-/* --------------------
-   Lists
--------------------- */
 
 ul,
 ol {
@@ -349,11 +348,6 @@ ol {
 li {
     margin-bottom: 6px;
 }
-
-
-/* --------------------
-   Text selection
--------------------- */
 
 ::selection {
     background: #1f6feb;

@@ -52,29 +52,44 @@
                     This returned nothing which meant that the flag wasn't hidden in the file, so our next thought was to try seeing the first 10 lines of the file using the head command. 
                 </p>
                 <pre><code>strings Brunnerne\ inc.mp3 | head</code></pre>
+                
+                <figure>
+                    <img src="images/img1.png" alt="strings Brunnerne inc.mp3 | head">
+                </figure>
 
                 <p>
-                    This revealed a url to a song site. Therefore we inserted this into our browser and we were able to see the song with all the lyrics written. Here we took notice of the fact that the song description looked a bit suspisious (nonreadable and took note of that this might be something encrypted) also the following lyrics:  
+                    This revealed a url to a song site. Therefore we inserted this into our browser and we were able to see the song with all the lyrics written. Here we took notice of the fact that the song description looked a bit suspisious (nonreadable and took note of that this might be something encrypted) and also took note of some of the lyrics (These lyrics and the song descriptions have been highlighted in the images below):  
                 </p>
+
+                <div class="image-row">
+                    <img src="images/img2.png" alt="Song page">
+                    <img src="images/img3.png" alt="Lyrics highlighted">
+                </div>
 
                 <p>
                     Therefore we tried to look at the profile of the artist and we found 4 different songs. The first song having the following lyrics:
                 </p>
 
-                <p>
-                    Thinking back it lead us to look at the other song descriptions as it hinted to decoding something and we found that all the songs had different descriptions. Therefore we tried inserting these into cyberchef and we found that they all were encoded in base64 by using the magic wand in there:
-                </p>
+                <img src="images/img4.png" alt="Artist profile">
 
                 <p>
-                    After decoding all the descriptions we found that they were all different parts of the flag. Therefore we combined them and got the following flag:
+                    Thinking back it lead us to look at the other song descriptions as it hinted to decoding something and we found that all the songs had different descriptions. Therefore we tried inserting these into cyberchef and we found that they all were encoded in base64 by using the magic recipe "From Base64". 
                 </p>
+                
+                <div class="image-row">
+                    <img src="images/img4.png" alt="Cyberchef magic recipe">
+                    <img src="images/img5.png" alt="Cyberchef base64 decoding">
+                </div>
+
+                <p>
+                    After decoding all the descriptions we found that they were all different parts of the flag. Therefore we combined them and got the flag.
+                </p>
+                
             </section>
 
             <section>
                 <h2>Flag</h2>
-                <p>
-                    <strong>Flag:</strong> brunner{b4s3_64_1s_4w3s0m3}
-                </p>
+                <pre><code>brunner{fr0m_m374d474_70_53cr37_50n9}</code></pre>
             </section>
         </main>
         <script src="../../../js/script.js"></script>
