@@ -38,7 +38,7 @@
                 <h2>Solution</h2>
                 <div class="tldr">
                     <p>
-                        TL;DR: Running strings Brunnerne\ inc.mp3 | head on the provided MP3 revealed a song URL. The lyrics led us to the artist's profile, where each song had a Base64-encoded description containing part of the flag. Decoding and combining the parts revealed the flag.
+                        TL;DR: Running strings Brunnerne\ Inc.mp3 | head on the provided MP3 revealed a song URL. The lyrics led us to the artist's profile, where each song had a Base64-encoded description containing part of the flag. Decoding and combining the parts revealed the flag.
                     </p>
                 </div>
 
@@ -46,19 +46,19 @@
                     Since we were provided an MP3 file, our first thought was to check whether the flag might simply be hidden as a readable string inside the file. We therefore used the strings and grep commands to search and filter the output for the brunner flag format:
                 </p>
 
-                <pre><code>strings Brunnerne\ inc.mp3 | grep brunner</code></pre>
+                <pre><code>strings Brunnerne\ Inc.mp3 | grep brunner</code></pre>
 
                 <p>
                     This returned nothing which meant that the flag wasn't hidden in the file, so our next thought was to try seeing the first 10 lines of the file using the head command. 
                 </p>
-                <pre><code>strings Brunnerne\ inc.mp3 | head</code></pre>
+                <pre><code>strings Brunnerne\ Inc.mp3 | head</code></pre>
                 
                 <figure>
-                    <img src="images/img1.png" alt="strings Brunnerne inc.mp3 | head">
+                    <img src="images/img1.png" alt="strings Brunnerne Inc.mp3 | head">
                 </figure>
 
                 <p>
-                    This revealed a url to a song site. Therefore we inserted this into our browser and we were able to see the song with all the lyrics written. Here we took notice of the fact that the song description looked a bit suspisious (nonreadable and took note of that this might be something encrypted) and also took note of some of the lyrics (These lyrics and the song descriptions have been highlighted in the images below):  
+                    This revealed a URL to a song site. Therefore we inserted this into our browser and we were able to see the song with all the lyrics written. Here we took notice of the fact that the song description looked a bit suspicious (unreadable and took note of that this might be something encrypted) and also took note of some of the lyrics (These lyrics and the song descriptions have been highlighted in the images below):  
                 </p>
 
                 <div class="image-row">
@@ -73,12 +73,12 @@
                 <img src="images/img4.png" alt="Artist profile">
 
                 <p>
-                    Thinking back it lead us to look at the other song descriptions as it hinted to decoding something and we found that all the songs had different descriptions. Therefore we tried inserting these into cyberchef and we found that they all were encoded in base64 by using the magic recipe "From Base64". 
+                    Thinking back it led us to look at the other song descriptions as it hinted to decoding something and we found that all the songs had different descriptions. Therefore we tried inserting these into CyberChef and we found that they all were encoded in Base64 by using the magic recipe "From Base64". 
                 </p>
                 
                 <div class="image-row">
-                    <img src="images/img4.png" alt="Cyberchef magic recipe">
-                    <img src="images/img5.png" alt="Cyberchef base64 decoding">
+                    <img src="images/img5.png" alt="CyberChef magic recipe">
+                    <img src="images/img6.png" alt="CyberChef Base64 decoding">
                 </div>
 
                 <p>
